@@ -329,6 +329,18 @@ export default function Sudoku({
 
   return (
     <div className={dark ? "site dark" : "site"}>
+      {game && (
+        <a
+          className="skip"
+          href="#tablero"
+          onClick={(e) => {
+            e.preventDefault();
+            cells.current[sel]?.focus();
+          }}
+        >
+          Saltar al tablero
+        </a>
+      )}
       <header>
         <div className="bar">
           <a className="brand" href="/" aria-label="Nueve, inicio">
@@ -413,6 +425,7 @@ export default function Sudoku({
             </div>
             <div
               className="board"
+              id="tablero"
               role="group"
               aria-label="Sudoku de 9 por 9. Usá las flechas para moverte."
               aria-busy={busy}
@@ -447,14 +460,17 @@ export default function Sudoku({
                     onClick={() => select(i)}
                   >
                     {!frozen &&
-                      (v ||
-                        (marks.length > 0 ? (
-                          <small>
-                            {digits.map((n) => (
-                              <span key={n}>{marks.includes(n) ? n : ""}</span>
-                            ))}
-                          </small>
-                        ) : null))}
+                      (v ? (
+                        <span key={v} className={fixed ? undefined : "ink"}>
+                          {v}
+                        </span>
+                      ) : marks.length > 0 ? (
+                        <small>
+                          {digits.map((n) => (
+                            <span key={n}>{marks.includes(n) ? n : ""}</span>
+                          ))}
+                        </small>
+                      ) : null)}
                   </button>
                 );
               })}
@@ -886,6 +902,18 @@ export default function Sudoku({
                 )}
                 {panel === "won" && (
                   <>
+                    <div className="finish-art">
+                      <img
+                        className="fuji"
+                        src="/fuji.webp"
+                        width="1100"
+                        height="367"
+                        alt=""
+                      />
+                      <span className="stamp" aria-hidden="true">
+                        <Check />
+                      </span>
+                    </div>
                     <p>
                       {levels[game.level]} en {formatTime(time)}
                     </p>
@@ -900,8 +928,8 @@ export default function Sudoku({
                       </div>
                     </dl>
                     <p>
-                      <b>{signed(game.delta)} Elo</b> para un total de{" "}
-                      {state.elo} puntos{ranked ? "" : " de práctica"}
+                      <b className="delta">{signed(game.delta)} Elo</b> para un
+                      total de {state.elo} puntos{ranked ? "" : " de práctica"}
                     </p>
                     <button className="primary" onClick={() => open("new")}>
                       Nueva partida

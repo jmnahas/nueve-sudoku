@@ -945,3 +945,133 @@ nav > * {
     }
   }
 }
+
+.site {
+  --turn: cubic-bezier(0.18, 0.7, 0.22, 1);
+  --key-radius: 0.65rem;
+  --key-depth: 0 2px 0 var(--shade);
+  background-image: url("/papel.svg");
+}
+.dark {
+  background-blend-mode: soft-light;
+}
+.pad button {
+  border-radius: var(--key-radius);
+  box-shadow: var(--key-depth);
+}
+.skip {
+  position: absolute;
+  left: 0.5rem;
+  top: 0.5rem;
+  z-index: 5;
+  padding: 0.7rem 1rem;
+  color: var(--ink);
+  background: var(--surface);
+  clip-path: inset(50%);
+}
+.skip:focus {
+  clip-path: none;
+}
+.fuji {
+  filter: saturate(0.82) contrast(1.035);
+}
+.finish-art {
+  position: relative;
+}
+.finish-art .fuji {
+  width: 100%;
+  margin: 0;
+  display: block;
+}
+.stamp {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  right: 5%;
+  bottom: 0;
+  width: 3rem;
+  height: 3rem;
+  border: 3px double currentColor;
+  border-radius: 0.35rem;
+  color: var(--red);
+  background: var(--surface);
+  transform: rotate(-10deg);
+}
+.stamp svg {
+  width: 1.9rem;
+  height: 1.9rem;
+  stroke-width: 2.6;
+}
+.delta {
+  color: var(--red);
+  font:
+    620 1.35rem Fraunces,
+    Georgia,
+    serif;
+}
+.cell.wrong .ink {
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ink {
+    animation: write-number 0.18s var(--turn);
+  }
+  .stamp {
+    animation: stamp 0.32s var(--turn);
+  }
+  dialog[open] article {
+    animation: paper-in 0.19s var(--turn);
+  }
+  .pad button,
+  .primary,
+  .tools button {
+    transition:
+      background-color 0.15s ease,
+      border-color 0.15s ease;
+  }
+  @keyframes write-number {
+    from {
+      transform: translateY(-0.1em) scale(1.12);
+    }
+    to {
+      transform: none;
+    }
+  }
+  @keyframes stamp {
+    from {
+      transform: scale(1.45) rotate(-18deg);
+    }
+    to {
+      transform: scale(1) rotate(-10deg);
+    }
+  }
+  @keyframes paper-in {
+    from {
+      transform: translateY(5px);
+    }
+    to {
+      transform: none;
+    }
+  }
+}
+@media (max-width: 52rem) {
+  .site {
+    --key-radius: 0.44rem;
+  }
+  .signin {
+    min-height: 2.75rem;
+  }
+  .status,
+  .bar,
+  .foot {
+    flex-wrap: wrap;
+  }
+  .bar {
+    height: auto;
+    min-height: 4rem;
+  }
+  .tools {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
